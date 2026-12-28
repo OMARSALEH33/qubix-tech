@@ -55,6 +55,7 @@ body {
   background-color: var(--light-bg);
   color: var(--ink);
   line-height: 1.65;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

@@ -1,6 +1,7 @@
 export type Lang = 'ar' | 'en';
 
 export type ProjectId = 'wms' | 'gasla' | 'vega' | 'plant';
+export type VisualVariant = ProjectId | 'hero';
 
 export interface ProjectItem {
   id: ProjectId;

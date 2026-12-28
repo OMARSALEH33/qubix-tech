@@ -17,14 +17,14 @@
             {{ lang.copy().hero.primaryCta }}
           </a>
           <a href="#work" class="text-link hero-secondary-link">
-            {{ lang.copy().hero.secondaryCta }}
-            <span class="dir-arrow" aria-hidden="true">→</span>
+            <span>{{ lang.copy().hero.secondaryCta }}</span>
+            <span class="link-arrow" aria-hidden="true">{{ lang.isRtl() ? '←' : '→' }}</span>
           </a>
         </div>
       </div>
 
       <div class="hero-visual">
-        <app-project-visual variant="wms" [isRtl]="lang.isRtl()" />
+        <app-project-visual variant="hero" [isRtl]="lang.isRtl()" />
       </div>
     </div>
   </section>
@@ -86,8 +86,8 @@
           rel="noopener noreferrer"
           class="text-link work-gh-link"
         >
-          {{ lang.copy().work.githubLink }}
-          <span class="dir-arrow" aria-hidden="true">→</span>
+          <span>{{ lang.copy().work.githubLink }}</span>
+          <span class="link-arrow" aria-hidden="true">{{ lang.isRtl() ? '←' : '→' }}</span>
         </a>
       </div>
 
@@ -111,8 +111,8 @@
                 rel="noopener noreferrer"
                 class="text-link project-link"
               >
-                {{ lang.copy().work.repoCta }}
-                <span class="dir-arrow" aria-hidden="true">→</span>
+                <span>{{ lang.copy().work.repoCta }}</span>
+                <span class="link-arrow" aria-hidden="true">{{ lang.isRtl() ? '←' : '→' }}</span>
               </a>
             </div>
           </article>
@@ -171,10 +171,10 @@
     </div>
   </section>
 
-  <!-- 6. FAQ ACCORDION -->
+  <!-- 6. FAQ ACCORDION (Balanced 2-column full container grid) -->
   <section id="faq" class="section-light">
-    <div class="container faq-container">
-      <div class="section-header">
+    <div class="container faq-grid">
+      <div class="faq-intro">
         <p class="eyebrow">{{ lang.copy().faq.eyebrow }}</p>
         <h2 class="section-heading">{{ lang.copy().faq.title }}</h2>
       </div>
@@ -204,23 +204,25 @@
 
   <!-- 7. CONTACT CTA BANNER (Deep Forest Emerald #0B2E27) -->
   <section id="contact" class="cta-section">
-    <div class="container cta-inner">
-      <div class="cta-copy">
-        <h2>{{ lang.copy().cta.title }}</h2>
-        <p>{{ lang.copy().cta.subtitle }}</p>
-      </div>
-      <div class="cta-actions">
-        <a
-          [href]="lang.whatsappUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-primary"
-        >
-          {{ lang.copy().cta.whatsappBtn }}
-        </a>
-        <a [href]="lang.emailUrl" class="text-link cta-email" dir="ltr">
-          {{ lang.copy().cta.emailLabel }}
-        </a>
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-copy">
+          <h2>{{ lang.copy().cta.title }}</h2>
+          <p>{{ lang.copy().cta.subtitle }}</p>
+        </div>
+        <div class="cta-actions">
+          <a
+            [href]="lang.whatsappUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            {{ lang.copy().cta.whatsappBtn }}
+          </a>
+          <a [href]="lang.emailUrl" class="text-link cta-email" dir="ltr">
+            {{ lang.copy().cta.emailLabel }}
+          </a>
+        </div>
       </div>
     </div>
   </section>

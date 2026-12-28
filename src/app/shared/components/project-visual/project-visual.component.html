@@ -1,4 +1,72 @@
 @switch (variant()) {
+  @case ('hero') {
+    <div class="hero-stage" [attr.aria-label]="isRtl() ? 'معاينة لوحة التحكم وتطبيق الموبايل' : 'Dashboard and mobile app preview'">
+      <div class="ui-frame hero-dash">
+        <div class="ui-topbar">
+          <span class="ui-title">Qubix — {{ isRtl() ? 'لوحة العمليات' : 'Operations' }}</span>
+          <span class="ui-badge">ASP.NET • Angular</span>
+        </div>
+
+        <div class="hero-chart-wrap">
+          <div class="chart-header">
+            <span class="chart-title">{{ isRtl() ? 'حركة الطلبات والمخزون اليومية' : 'Daily Operations & Stock Flow' }}</span>
+            <span class="status-ok">{{ isRtl() ? 'محدّث تلقائياً' : 'Live Sync' }}</span>
+          </div>
+          <div class="bar-chart" aria-hidden="true">
+            <span class="bar" style="height: 44%"></span>
+            <span class="bar" style="height: 62%"></span>
+            <span class="bar bar-mid" style="height: 52%"></span>
+            <span class="bar" style="height: 82%"></span>
+            <span class="bar bar-mid" style="height: 68%"></span>
+            <span class="bar" style="height: 92%"></span>
+            <span class="bar" style="height: 76%"></span>
+            <span class="bar bar-mid" style="height: 86%"></span>
+            <span class="bar" style="height: 64%"></span>
+          </div>
+        </div>
+
+        <div class="hero-mini-grid">
+          <div class="ui-table compact-table">
+            <div class="ui-row ui-head">
+              <span>{{ isRtl() ? 'النظام' : 'Module' }}</span>
+              <span>{{ isRtl() ? 'الحالة' : 'Status' }}</span>
+            </div>
+            <div class="ui-row compact-2col">
+              <span class="row-main">{{ isRtl() ? 'إدارة المستودع' : 'Warehouse WMS' }}</span>
+              <span class="align-end status-ok">{{ isRtl() ? 'نشط' : 'Active' }}</span>
+            </div>
+            <div class="ui-row compact-2col">
+              <span class="row-main">{{ isRtl() ? 'تتبع الأسطول' : 'Fleet Map' }}</span>
+              <span class="align-end status-ok">{{ isRtl() ? 'متصل' : 'Online' }}</span>
+            </div>
+            <div class="ui-row compact-2col">
+              <span class="row-main">{{ isRtl() ? 'تطبيق الحجز' : 'Booking App' }}</span>
+              <span class="align-end status-ok">{{ isRtl() ? 'جاهز' : 'Ready' }}</span>
+            </div>
+          </div>
+
+          <div class="mini-phone">
+            <div class="mini-phone-top">
+              <span>{{ isRtl() ? 'تتبع مباشر' : 'Live Track' }}</span>
+              <span class="ui-badge">Flutter</span>
+            </div>
+            <svg viewBox="0 0 150 86" fill="none" class="map-svg" aria-hidden="true">
+              <rect width="150" height="86" fill="#EEF4F1" />
+              <path d="M0 28H150M0 62H150M45 0V86M105 0V86" stroke="#D5E2DC" stroke-width="1.8" />
+              <path d="M28 68C48 58 64 42 108 26" stroke="#1F8A70" stroke-width="2.4" stroke-dasharray="4 3" />
+              <circle cx="28" cy="68" r="4" fill="#0B2E27" />
+              <circle cx="108" cy="26" r="5.5" fill="#1F8A70" />
+              <circle cx="108" cy="26" r="2" fill="#FFFFFF" />
+            </svg>
+            <div class="mini-phone-foot">
+              <span class="status-ok">{{ isRtl() ? 'في الطريق للعميل' : 'Crew En Route' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
   @case ('wms') {
     <div class="ui-frame" [attr.aria-label]="isRtl() ? 'معاينة واجهة نظام المستودعات' : 'Warehouse WMS UI preview'">
       <div class="ui-topbar">
@@ -96,17 +164,17 @@
           <span class="align-end">{{ isRtl() ? 'الحالة' : 'State' }}</span>
         </div>
         <div class="ui-row">
-          <span class="row-main" dir="ltr">VG-104</span>
+          <span class="row-main mono-code">VG-104</span>
           <span class="row-sub">{{ isRtl() ? 'عمّان — المطار' : 'Amman South' }}</span>
           <span class="align-end status-ok">{{ isRtl() ? 'في الخدمة' : 'Active' }}</span>
         </div>
         <div class="ui-row">
-          <span class="row-main" dir="ltr">VG-209</span>
+          <span class="row-main mono-code">VG-209</span>
           <span class="row-sub">{{ isRtl() ? 'إربد — التوزيع' : 'Irbid North' }}</span>
           <span class="align-end status-ok">{{ isRtl() ? 'في الخدمة' : 'Active' }}</span>
         </div>
         <div class="ui-row">
-          <span class="row-main" dir="ltr">VG-315</span>
+          <span class="row-main mono-code">VG-315</span>
           <span class="row-sub">{{ isRtl() ? 'صيانة دورية' : 'Maintenance' }}</span>
           <span class="align-end status-warn">{{ isRtl() ? 'مجدولة' : 'Scheduled' }}</span>
         </div>

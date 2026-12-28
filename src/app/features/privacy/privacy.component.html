@@ -1,8 +1,8 @@
 <main class="privacy-page">
   <div class="container privacy-wrap">
     <a routerLink="/" class="text-link back-link">
-      <span class="dir-arrow" aria-hidden="true">←</span>
-      {{ lang.copy().privacy.backHome }}
+      <span aria-hidden="true">{{ lang.isRtl() ? '→' : '←' }}</span>
+      <span>{{ lang.copy().privacy.backHome }}</span>
     </a>
 
     <p class="eyebrow">{{ lang.copy().privacy.badge }}</p>

@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { ProjectId } from '../../../core/models/site.model';
+import { VisualVariant } from '../../../core/models/site.model';
 
 @Component({
   selector: 'app-project-visual',
@@ -8,6 +8,6 @@ import { ProjectId } from '../../../core/models/site.model';
   styleUrl: './project-visual.component.css'
 })
 export class ProjectVisualComponent {
-  readonly variant = input.required<ProjectId>();
+  readonly variant = input.required<VisualVariant>();
   readonly isRtl = input<boolean>(true);
 }
