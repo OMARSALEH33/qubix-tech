@@ -1,7 +1,7 @@
 export type Lang = 'ar' | 'en';
 
 export type ProjectId = 'wms' | 'gasla' | 'vega' | 'plant';
-export type VisualVariant = ProjectId | 'hero';
+export type VisualVariant = ProjectId | 'hero' | 'wms-items';
 
 export interface ProjectItem {
   id: ProjectId;
