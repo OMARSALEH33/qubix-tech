@@ -1,0 +1,25 @@
+<main class="privacy-page">
+  <div class="container privacy-wrap">
+    <a routerLink="/" class="text-link back-link">
+      <span class="dir-arrow" aria-hidden="true">←</span>
+      {{ lang.copy().privacy.backHome }}
+    </a>
+
+    <p class="eyebrow">{{ lang.copy().privacy.badge }}</p>
+    <h1 class="privacy-title">{{ lang.copy().privacy.title }}</h1>
+    <p class="privacy-updated">{{ lang.copy().privacy.updated }}</p>
+
+    <div class="draft-banner" role="note">
+      {{ lang.copy().privacy.draftNotice }}
+    </div>
+
+    <div class="privacy-sections">
+      @for (sec of lang.copy().privacy.sections; track sec.heading) {
+        <section class="privacy-block">
+          <h2>{{ sec.heading }}</h2>
+          <p>{{ sec.body }}</p>
+        </section>
+      }
+    </div>
+  </div>
+</main>

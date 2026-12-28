@@ -1,0 +1,148 @@
+@switch (variant()) {
+  @case ('wms') {
+    <div class="ui-frame" [attr.aria-label]="isRtl() ? 'معاينة واجهة نظام المستودعات' : 'Warehouse WMS UI preview'">
+      <div class="ui-topbar">
+        <span class="ui-title">WareHouse WMS</span>
+        <span class="ui-badge">ASP.NET + Angular</span>
+      </div>
+      <div class="ui-kpis">
+        <div class="kpi-box">
+          <span class="kpi-label">{{ isRtl() ? 'الأصناف النشطة' : 'Active SKUs' }}</span>
+          <strong class="kpi-val">{{ isRtl() ? 'تتبع فوري' : 'Live Stock' }}</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">{{ isRtl() ? 'تنبيهات النقص' : 'Low Stock' }}</span>
+          <strong class="kpi-val kpi-warn">{{ isRtl() ? 'إعادة طلب' : 'Reorder Alert' }}</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">{{ isRtl() ? 'الصلاحيات' : 'RBAC' }}</span>
+          <strong class="kpi-val">{{ isRtl() ? 'مدير • مدقق' : 'Admin • Auditor' }}</strong>
+        </div>
+      </div>
+      <div class="ui-table">
+        <div class="ui-row ui-head">
+          <span>{{ isRtl() ? 'الصنف' : 'Item' }}</span>
+          <span>{{ isRtl() ? 'المستودع' : 'Zone' }}</span>
+          <span class="align-end">{{ isRtl() ? 'الحالة' : 'Status' }}</span>
+        </div>
+        <div class="ui-row">
+          <span class="row-main">{{ isRtl() ? 'قطع غيار — فئة أ' : 'Spare Parts — A1' }}</span>
+          <span class="row-sub">{{ isRtl() ? 'الرئيسي' : 'Main Hub' }}</span>
+          <span class="align-end status-ok">{{ isRtl() ? 'متوفر' : 'In Stock' }}</span>
+        </div>
+        <div class="ui-row">
+          <span class="row-main">{{ isRtl() ? 'مواد تغليف قياسية' : 'Packaging Units' }}</span>
+          <span class="row-sub">{{ isRtl() ? 'الزرقاء' : 'Zarqa' }}</span>
+          <span class="align-end status-warn">{{ isRtl() ? 'حد أدنى' : 'Low' }}</span>
+        </div>
+        <div class="ui-row">
+          <span class="row-main">{{ isRtl() ? 'مستلزمات تشغيل' : 'Ops Supplies' }}</span>
+          <span class="row-sub">{{ isRtl() ? 'عمّان' : 'Amman' }}</span>
+          <span class="align-end status-ok">{{ isRtl() ? 'متوفر' : 'In Stock' }}</span>
+        </div>
+      </div>
+    </div>
+  }
+
+  @case ('gasla') {
+    <div class="ui-frame" [attr.aria-label]="isRtl() ? 'معاينة تطبيق غسلة' : 'Gasla Mobile App UI preview'">
+      <div class="ui-topbar">
+        <span class="ui-title">Gasla — {{ isRtl() ? 'حجز متنقل' : 'On-Demand' }}</span>
+        <span class="ui-badge">Flutter • RTL</span>
+      </div>
+      <div class="mobile-split">
+        <div class="map-box" aria-hidden="true">
+          <svg viewBox="0 0 180 110" fill="none" class="map-svg">
+            <rect width="180" height="110" fill="#EEF4F1" />
+            <path d="M0 32H180M0 78H180M52 0V110M124 0V110" stroke="#D7E3DD" stroke-width="2" />
+            <path d="M36 86C56 76 74 52 118 36" stroke="#1F8A70" stroke-width="2.5" stroke-dasharray="4 4" />
+            <circle cx="36" cy="86" r="4.5" fill="#0B2E27" />
+            <circle cx="118" cy="36" r="6" fill="#1F8A70" />
+            <circle cx="118" cy="36" r="2.2" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <div class="stepper-col">
+          <div class="step-item step-done">
+            <span class="step-dot"></span>
+            <span>{{ isRtl() ? 'تم تأكيد الموقع' : 'Location pinned' }}</span>
+          </div>
+          <div class="step-item step-done">
+            <span class="step-dot"></span>
+            <span>{{ isRtl() ? 'الفريق بالطريق' : 'Crew en route' }}</span>
+          </div>
+          <div class="step-item step-active">
+            <span class="step-dot"></span>
+            <span>{{ isRtl() ? 'جاري التنفيذ' : 'Service active' }}</span>
+          </div>
+          <div class="step-item">
+            <span class="step-dot"></span>
+            <span>{{ isRtl() ? 'إصدار الفاتورة' : 'Auto invoice' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @case ('vega') {
+    <div class="ui-frame" [attr.aria-label]="isRtl() ? 'معاينة منصة فيجا' : 'Vega Fleet UI preview'">
+      <div class="ui-topbar">
+        <span class="ui-title">Vega Fleet</span>
+        <span class="ui-badge">Live Map • JWT</span>
+      </div>
+      <div class="ui-table">
+        <div class="ui-row ui-head">
+          <span>{{ isRtl() ? 'المركبة' : 'Vehicle' }}</span>
+          <span>{{ isRtl() ? 'المسار' : 'Route' }}</span>
+          <span class="align-end">{{ isRtl() ? 'الحالة' : 'State' }}</span>
+        </div>
+        <div class="ui-row">
+          <span class="row-main" dir="ltr">VG-104</span>
+          <span class="row-sub">{{ isRtl() ? 'عمّان — المطار' : 'Amman South' }}</span>
+          <span class="align-end status-ok">{{ isRtl() ? 'في الخدمة' : 'Active' }}</span>
+        </div>
+        <div class="ui-row">
+          <span class="row-main" dir="ltr">VG-209</span>
+          <span class="row-sub">{{ isRtl() ? 'إربد — التوزيع' : 'Irbid North' }}</span>
+          <span class="align-end status-ok">{{ isRtl() ? 'في الخدمة' : 'Active' }}</span>
+        </div>
+        <div class="ui-row">
+          <span class="row-main" dir="ltr">VG-315</span>
+          <span class="row-sub">{{ isRtl() ? 'صيانة دورية' : 'Maintenance' }}</span>
+          <span class="align-end status-warn">{{ isRtl() ? 'مجدولة' : 'Scheduled' }}</span>
+        </div>
+      </div>
+    </div>
+  }
+
+  @case ('plant') {
+    <div class="ui-frame" [attr.aria-label]="isRtl() ? 'معاينة نظام الري الذكي' : 'Smart Plant Monitor UI preview'">
+      <div class="ui-topbar">
+        <span class="ui-title">Smart Plant Monitor</span>
+        <span class="ui-badge">ESP32 • React</span>
+      </div>
+      <div class="sensor-bars">
+        <div class="bar-item">
+          <div class="bar-meta">
+            <span>{{ isRtl() ? 'رطوبة التربة' : 'Soil Moisture' }}</span>
+            <strong class="status-ok">{{ isRtl() ? 'مثالي' : 'Optimal' }}</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width: 74%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta">
+            <span>{{ isRtl() ? 'درجة الحرارة' : 'Temperature' }}</span>
+            <strong>{{ isRtl() ? 'مستقرة' : 'Stable' }}</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-dark" style="width: 56%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta">
+            <span>{{ isRtl() ? 'جدولة الري التلقائي' : 'Auto Irrigation' }}</span>
+            <strong class="status-ok">{{ isRtl() ? 'مفعّل' : 'Enabled' }}</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width: 88%"></div></div>
+        </div>
+      </div>
+    </div>
+  }
+}

@@ -1,0 +1,227 @@
+<main>
+  <!-- 1. HERO SECTION (Deep Forest Emerald #0B2E27) -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow eyebrow-dark">{{ lang.copy().hero.eyebrow }}</p>
+        <h1 class="hero-title">{{ lang.copy().hero.title }}</h1>
+        <p class="hero-subtitle">{{ lang.copy().hero.subtitle }}</p>
+
+        <div class="hero-actions">
+          <a
+            [href]="lang.whatsappUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            {{ lang.copy().hero.primaryCta }}
+          </a>
+          <a href="#work" class="text-link hero-secondary-link">
+            {{ lang.copy().hero.secondaryCta }}
+            <span class="dir-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <app-project-visual variant="wms" [isRtl]="lang.isRtl()" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CAPABILITIES SECTION (Asymmetric Bento Grid) -->
+  <section id="services" class="section-light">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">{{ lang.copy().capabilities.eyebrow }}</p>
+        <h2 class="section-heading">{{ lang.copy().capabilities.title }}</h2>
+        <p class="section-lead">{{ lang.copy().capabilities.subtitle }}</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card bento-featured">
+          <div class="bento-text">
+            <h3>{{ lang.copy().capabilities.wmsTitle }}</h3>
+            <p>{{ lang.copy().capabilities.wmsDesc }}</p>
+          </div>
+          <div class="bento-preview">
+            <app-project-visual variant="wms" [isRtl]="lang.isRtl()" />
+          </div>
+        </article>
+
+        <div class="bento-stack">
+          <article class="bento-card">
+            <div class="bento-text">
+              <h3>{{ lang.copy().capabilities.mobileTitle }}</h3>
+              <p>{{ lang.copy().capabilities.mobileDesc }}</p>
+            </div>
+            <div class="bento-preview">
+              <app-project-visual variant="gasla" [isRtl]="lang.isRtl()" />
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-text">
+              <h3>{{ lang.copy().capabilities.fleetTitle }}</h3>
+              <p>{{ lang.copy().capabilities.fleetDesc }}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FEATURED WORK (4 Real Projects) -->
+  <section id="work" class="section-surface">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <p class="eyebrow">{{ lang.copy().work.eyebrow }}</p>
+          <h2 class="section-heading">{{ lang.copy().work.title }}</h2>
+          <p class="section-lead">{{ lang.copy().work.subtitle }}</p>
+        </div>
+        <a
+          [href]="lang.githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-link work-gh-link"
+        >
+          {{ lang.copy().work.githubLink }}
+          <span class="dir-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="projects-grid">
+        @for (item of lang.copy().work.items; track item.id) {
+          <article class="project-card">
+            <div class="project-visual-wrap">
+              <app-project-visual [variant]="item.id" [isRtl]="lang.isRtl()" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">{{ item.category }}</span>
+                <span class="project-stack" dir="ltr">{{ item.stack }}</span>
+              </div>
+              <h3>{{ item.title }}</h3>
+              <p class="project-summary">{{ item.summary }}</p>
+              <p class="project-details">{{ item.details }}</p>
+              <a
+                [href]="item.repoUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link project-link"
+              >
+                {{ lang.copy().work.repoCta }}
+                <span class="dir-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. HOW WE WORK (4-Step Process) -->
+  <section id="process" class="section-light">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">{{ lang.copy().process.eyebrow }}</p>
+        <h2 class="section-heading">{{ lang.copy().process.title }}</h2>
+      </div>
+
+      <div class="process-grid">
+        @for (step of lang.copy().process.steps; track step.num) {
+          <div class="process-step">
+            <div class="step-num" dir="ltr">{{ step.num }}</div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WHY QUBIX TECH & TECH STACK -->
+  <section class="section-surface">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">{{ lang.copy().why.eyebrow }}</p>
+        <h2 class="section-heading">{{ lang.copy().why.title }}</h2>
+      </div>
+
+      <div class="why-grid">
+        <div class="advantages-col">
+          @for (adv of lang.copy().why.advantages; track adv.title) {
+            <div class="advantage-card">
+              <h3>{{ adv.title }}</h3>
+              <p>{{ adv.description }}</p>
+            </div>
+          }
+        </div>
+
+        <div class="stack-grid">
+          @for (tech of lang.copy().why.stack; track tech.name) {
+            <div class="stack-tile">
+              <strong dir="ltr">{{ tech.name }}</strong>
+              <span>{{ tech.role }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ ACCORDION -->
+  <section id="faq" class="section-light">
+    <div class="container faq-container">
+      <div class="section-header">
+        <p class="eyebrow">{{ lang.copy().faq.eyebrow }}</p>
+        <h2 class="section-heading">{{ lang.copy().faq.title }}</h2>
+      </div>
+
+      <div class="faq-list">
+        @for (item of lang.copy().faq.items; track item.question; let i = $index) {
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger"
+              (click)="toggleFaq(i)"
+              [attr.aria-expanded]="openFaqIndex() === i"
+            >
+              <span>{{ item.question }}</span>
+              <span class="faq-sign" aria-hidden="true">{{ openFaqIndex() === i ? '−' : '+' }}</span>
+            </button>
+            @if (openFaqIndex() === i) {
+              <div class="faq-answer">
+                <p>{{ item.answer }}</p>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT CTA BANNER (Deep Forest Emerald #0B2E27) -->
+  <section id="contact" class="cta-section">
+    <div class="container cta-inner">
+      <div class="cta-copy">
+        <h2>{{ lang.copy().cta.title }}</h2>
+        <p>{{ lang.copy().cta.subtitle }}</p>
+      </div>
+      <div class="cta-actions">
+        <a
+          [href]="lang.whatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          {{ lang.copy().cta.whatsappBtn }}
+        </a>
+        <a [href]="lang.emailUrl" class="text-link cta-email" dir="ltr">
+          {{ lang.copy().cta.emailLabel }}
+        </a>
+      </div>
+    </div>
+  </section>
+</main>

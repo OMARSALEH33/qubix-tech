@@ -1,0 +1,87 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="14" height="14" rx="2" stroke="#F5F7F6" stroke-width="2.2" />
+        <rect x="12" y="12" width="14" height="14" rx="2" fill="#1F8A70" />
+      </svg>
+      <span class="brand-text">
+        <strong class="brand-primary">{{ lang.isRtl() ? lang.copy().brandAr : lang.copy().brandEn }}</strong>
+        <span class="brand-secondary" [attr.dir]="lang.isRtl() ? 'ltr' : 'rtl'">
+          {{ lang.isRtl() ? lang.copy().brandEn : lang.copy().brandAr }}
+        </span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary Navigation">
+      <a routerLink="/" fragment="services" class="nav-link">{{ lang.copy().nav.services }}</a>
+      <a routerLink="/" fragment="work" class="nav-link">{{ lang.copy().nav.work }}</a>
+      <a routerLink="/" fragment="process" class="nav-link">{{ lang.copy().nav.process }}</a>
+      <a routerLink="/" fragment="faq" class="nav-link">{{ lang.copy().nav.faq }}</a>
+    </nav>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="lang-toggle"
+        (click)="lang.toggle()"
+        [attr.aria-label]="lang.copy().nav.langSwitch"
+      >
+        {{ lang.copy().nav.langSwitch }}
+      </button>
+
+      <a
+        [href]="lang.whatsappUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary header-cta"
+      >
+        {{ lang.copy().nav.cta }}
+      </a>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="lang.copy().nav.menuLabel"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          @if (!menuOpen()) {
+            <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+          } @else {
+            <path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+          }
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  @if (menuOpen()) {
+    <div class="mobile-drawer">
+      <div class="container drawer-inner">
+        <a routerLink="/" fragment="services" class="drawer-link" (click)="closeMenu()">
+          {{ lang.copy().nav.services }}
+        </a>
+        <a routerLink="/" fragment="work" class="drawer-link" (click)="closeMenu()">
+          {{ lang.copy().nav.work }}
+        </a>
+        <a routerLink="/" fragment="process" class="drawer-link" (click)="closeMenu()">
+          {{ lang.copy().nav.process }}
+        </a>
+        <a routerLink="/" fragment="faq" class="drawer-link" (click)="closeMenu()">
+          {{ lang.copy().nav.faq }}
+        </a>
+        <a
+          [href]="lang.whatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary drawer-cta"
+          (click)="closeMenu()"
+        >
+          {{ lang.copy().nav.cta }}
+        </a>
+      </div>
+    </div>
+  }
+</header>

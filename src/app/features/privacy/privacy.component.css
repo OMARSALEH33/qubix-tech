@@ -1,0 +1,65 @@
+.privacy-page {
+  background-color: var(--light-bg);
+  padding-block: 3.5rem 5rem;
+  min-height: 70vh;
+}
+
+.privacy-wrap {
+  max-width: 760px;
+}
+
+.back-link {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-bottom: 1.75rem;
+}
+
+.privacy-title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.privacy-updated {
+  margin: 0 0 1.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.draft-banner {
+  background-color: var(--light-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  font-size: 0.88rem;
+  color: var(--ink);
+  margin-bottom: 2rem;
+}
+
+.privacy-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.privacy-block {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+}
+
+.privacy-block h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.privacy-block p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--muted);
+  line-height: 1.75;
+}

@@ -1,0 +1,45 @@
+.not-found-page {
+  background-color: var(--forest-bg);
+  color: var(--forest-ink);
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 4rem;
+}
+
+.not-found-inner {
+  text-align: center;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nf-mark {
+  margin-bottom: 0.5rem;
+}
+
+.nf-code {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(3.25rem, 8vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--forest-ink);
+}
+
+.nf-heading {
+  margin: 0.25rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--forest-ink);
+}
+
+.nf-body {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: var(--forest-muted);
+  line-height: 1.7;
+}

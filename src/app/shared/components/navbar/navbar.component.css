@@ -1,0 +1,140 @@
+.site-header {
+  background-color: var(--forest-bg);
+  color: var(--forest-ink);
+  border-bottom: 1px solid var(--forest-border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 68px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+
+.brand-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.brand-primary {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--forest-ink);
+}
+
+.brand-secondary {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--forest-muted);
+}
+
+.desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nav-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--forest-muted);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.nav-link:hover {
+  color: var(--forest-ink);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.lang-toggle {
+  background-color: var(--forest-surface);
+  color: var(--forest-ink);
+  border: 1px solid var(--forest-border);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.lang-toggle:hover {
+  border-color: var(--forest-accent);
+}
+
+.header-cta {
+  display: none;
+  padding: 0.52rem 1rem;
+  font-size: 0.85rem;
+}
+
+.mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background-color: var(--forest-surface);
+  color: var(--forest-ink);
+  border: 1px solid var(--forest-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  background-color: var(--forest-bg);
+  border-top: 1px solid var(--forest-border);
+  padding-block: 1rem 1.25rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.drawer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.drawer-link {
+  padding: 0.65rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--forest-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--forest-border);
+}
+
+.drawer-cta {
+  margin-top: 0.9rem;
+  width: 100%;
+}
+
+@media (min-width: 820px) {
+  .desktop-nav {
+    display: flex;
+  }
+  .header-cta {
+    display: inline-flex;
+  }
+  .mobile-menu-btn,
+  .mobile-drawer {
+    display: none;
+  }
+}
